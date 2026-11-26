@@ -17,6 +17,16 @@ const demoGarten = {
   email: "info@gartenwerk-hannover.example",
   einzugsgebiet: "Hannover und Umland",
   variante: "klar",
+  abschnitte: [
+    "hero",
+    "ueber",
+    "warum",
+    "leistungen",
+    "ablauf",
+    "galerie",
+    "faq",
+    "kontakt",
+  ],
 } satisfies Lead;
 
 export default demoGarten;

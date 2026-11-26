@@ -3,47 +3,57 @@ import type { Branche } from "@/lib/lead";
 const gartenUndLandschaftsbau = {
   name: "garten-und-landschaftsbau",
   familie: "garten",
-  claim: "Gärten, die mitwachsen und bleiben.",
+  claim: "Hochwertige, langlebige Außenanlagen mit handwerklichem Anspruch.",
   intro:
-    "Von der ersten Skizze bis zur fertigen Pflanzung gestalten wir Außenanlagen, die zu Ihrem Grundstück und Ihrem Alltag passen. Wir arbeiten mit regionalen Pflanzen, klaren Linien und Materialien, die Wind und Wetter standhalten.",
+    "Wir stehen für handwerkliche Qualität, persönliche Beratung und Außenanlagen, die Jahrzehnte halten. Ob Terrasse, Pflasterarbeiten oder komplette Gartengestaltung: wir begleiten Sie von der ersten Idee bis zur fertigen Umsetzung.",
   leistungen: [
     {
-      titel: "Gartenneuanlage",
-      text: "Wir planen und bauen Ihren Garten von Grund auf: Wege, Beete, Rasenflächen und Sitzplätze. Dabei achten wir auf Boden, Sonne und den Pflegeaufwand, den Sie wirklich leisten möchten.",
-      bild: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1200",
+      titel: "Pflasterarbeiten",
+      text: "Einfahrten, Wege und Hofeinfahrten in präziser Verlegung. Sauber entwässert und so angelegt, dass Sie sie jahrelang nutzen können.",
+      bild: "/garten/pflaster.jpg",
     },
     {
-      titel: "Pflaster- und Wegebau",
-      text: "Terrassen, Einfahrten und Gartenwege aus Naturstein oder Betonpflaster. Sauber verlegt, gut entwässert und so angelegt, dass Sie sie jahrelang nutzen können.",
-      bild: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200",
+      titel: "Naturstein",
+      text: "Mauern, Stufen und Einfassungen aus edlem Naturstein. Materialien, die zu Ihrem Grundstück und Ihrem Stil passen.",
+      bild: "/garten/naturstein.jpg",
     },
     {
-      titel: "Pflanzungen und Beete",
-      text: "Stauden, Gehölze und Hecken, die zur Lage Ihres Grundstücks passen. Wir setzen auf Arten, die Insekten fördern und über die Jahre schöner werden, statt nur im ersten Sommer zu blühen.",
-      bild: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200",
+      titel: "Terrassen",
+      text: "Holz- und Stein-Terrassen für entspannte Stunden im Freien. Stabil gebaut und auf Pflegeaufwand abgestimmt.",
+      bild: "/garten/terrasse.jpg",
     },
     {
-      titel: "Pflege und Saisonschnitt",
-      text: "Regelmäßige Pflege hält Ihren Garten in Form: Rasenschnitt, Heckenschnitt, Unkrautkontrolle und die Vorbereitung auf Frühjahr und Winter.",
-      bild: "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=1200",
+      titel: "Zäune und Sichtschutz",
+      text: "Einfassungen und Sichtschutz, die funktional sind und formschön wirken. Passend zu Hauseingang, Garten und Nachbarschaft.",
+      bild: "/garten/zaun.jpg",
+    },
+    {
+      titel: "Teichbau",
+      text: "Naturnahe Teiche und Wasserspiele für lebendige Gärten. Von der Planung bis zur Bepflanzung am Ufer.",
+      bild: "/garten/teich.jpg",
+    },
+    {
+      titel: "Pflanzungen und Pflege",
+      text: "Stauden, Gehölze und Hecken, die zur Lage Ihres Grundstücks passen. Auf Wunsch auch regelmäßige Pflege und Saisonschnitt.",
+      bild: "/garten/pflanzung.jpg",
     },
   ],
   ablauf: [
     {
-      titel: "Gespräch vor Ort",
-      text: "Wir schauen uns Ihr Grundstück an, hören Ihre Wünsche und klären, was machbar und sinnvoll ist.",
+      titel: "Beratung und Vor-Ort-Termin",
+      text: "Wir besichtigen Ihren Garten, besprechen Ihre Wünsche und klären den Rahmen.",
     },
     {
-      titel: "Angebot und Planung",
-      text: "Sie erhalten ein klares Angebot mit Leistungen, Materialien und Zeitplan. Bei Bedarf skizzieren wir die Anlage vorab.",
+      titel: "Planung und Angebot",
+      text: "Sie erhalten ein transparentes Angebot mit klarer Planung und Materialauswahl.",
     },
     {
       titel: "Umsetzung",
-      text: "Unser Team setzt die Arbeiten vor Ort um. Wir halten Sie über den Fortschritt auf dem Laufenden und räumen am Ende ordentlich auf.",
+      text: "Unser Team setzt Ihr Projekt termingerecht und sauber um, Schritt für Schritt.",
     },
     {
-      titel: "Übergabe und Pflegehinweise",
-      text: "Zum Abschluss gehen wir die Anlage mit Ihnen durch und erklären, was Sie selbst tun können und wo wir gerne weiterhelfen.",
+      titel: "Übergabe und Abnahme",
+      text: "Gemeinsame Abnahme, Pflegehinweise und ein Garten, der begeistert.",
     },
   ],
   faq: [
@@ -69,18 +79,20 @@ const gartenUndLandschaftsbau = {
     },
   ],
   bilder: {
-    hero: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1600",
+    hero: "/garten/hero-1.jpg",
     galerie: [
-      "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200",
-      "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=1200",
-      "https://images.unsplash.com/photo-1466692476866-aef1dfb1e735?w=1200",
+      "/garten/galerie-4.jpg",
+      "/garten/hero-1.jpg",
+      "/garten/galerie-2.jpg",
+      "/garten/galerie-3.jpg",
+      "/garten/galerie-5.jpg",
+      "/garten/galerie-1.jpg",
     ],
   },
   farben: {
-    dunkel: "#1a2e1a",
-    hell: "#f7f5f0",
-    akzent: "#4a7c3f",
+    dunkel: "#0c3221",
+    hell: "#ffffff",
+    akzent: "#4caf50",
   },
 } satisfies Branche;
 

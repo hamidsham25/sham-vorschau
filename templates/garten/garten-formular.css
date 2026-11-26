@@ -1,0 +1,74 @@
+/* Styles KontaktFormular inside the garten template (lib form has no styling). */
+
+.garten-kontakt-formular form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.garten-kontakt-formular label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: var(--font-garten-heading), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--farbe-dunkel);
+}
+
+.garten-kontakt-formular input,
+.garten-kontakt-formular textarea {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--farbe-dunkel) 10%, transparent);
+  background: var(--farbe-flaeche);
+  padding: 0.875rem 1.25rem;
+  font-family: var(--font-garten-body), system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--farbe-text);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.garten-kontakt-formular input:focus,
+.garten-kontakt-formular textarea:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--farbe-akzent) 50%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--farbe-akzent) 20%, transparent);
+}
+
+.garten-kontakt-formular button[type="submit"] {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  border: none;
+  border-radius: 9999px;
+  background: var(--farbe-akzent);
+  padding: 0.875rem 2rem;
+  font-family: var(--font-garten-heading), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--farbe-auf-akzent);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.garten-kontakt-formular button[type="submit"]:hover {
+  background: var(--farbe-akzent-hover);
+}
+
+.garten-kontakt-formular [role="status"] {
+  border-radius: 1.5rem;
+  background: var(--farbe-flaeche);
+  padding: 1.5rem;
+  font-family: var(--font-garten-body), system-ui, sans-serif;
+  color: var(--farbe-text);
+  line-height: 1.6;
+}

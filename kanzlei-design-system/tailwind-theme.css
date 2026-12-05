@@ -1,0 +1,26 @@
+/* Tailwind v4: in app/globals.css NACH @import "tailwindcss"; einfügen.
+   Ergibt Klassen wie bg-kz-accent, text-kz-ink-700, border-kz-line, font-kz.
+   Die Werte kommen aus tokens.css und wechseln automatisch mit dem Theme. */
+
+@theme inline {
+  --color-kz-surface: var(--surface-0);
+  --color-kz-surface-50: var(--surface-50);
+  --color-kz-surface-100: var(--surface-100);
+  --color-kz-line: var(--line-200);
+  --color-kz-ink-900: var(--ink-900);
+  --color-kz-ink-700: var(--ink-700);
+  --color-kz-ink-500: var(--ink-500);
+  --color-kz-night-900: var(--night-900);
+  --color-kz-night-800: var(--night-800);
+  --color-kz-night-300: var(--night-300);
+  --color-kz-on-dark: var(--on-dark);
+  --color-kz-overlay: var(--overlay);
+  --color-kz-accent: var(--accent-600);
+  --color-kz-accent-hover: var(--accent-700);
+  --color-kz-accent-50: var(--accent-50);
+  --color-kz-on-accent: var(--on-accent);
+
+  --font-kz: var(--font-sans);
+  --shadow-kz-card: var(--shadow-card);
+  --container-kz: var(--container-max);
+}

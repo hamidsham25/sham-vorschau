@@ -1,5 +1,8 @@
+import type { BauInhalt } from "@/content/bau/types";
 import { branchen } from "@/content/branchen";
 import { leads } from "@/content/leads";
+
+export type { BauInhalt } from "@/content/bau/types";
 
 export type Familie =
   | "garten"
@@ -49,6 +52,67 @@ export type Farben = {
   akzent: string;
 };
 
+/** Theme-Akzent der Kanzlei-Familie (nur accent-600 wechselt). */
+export type KanzleiTheme = "kanzleirot" | "navy" | "messing";
+
+export type BeratungStat = {
+  wert: string;
+  /** Optionaler Akzent-Suffix, z. B. "+" */
+  accent?: string;
+  label: string;
+};
+
+export type BeratungTeamMitglied = {
+  name: string;
+  rolle: string;
+  meta?: string;
+  bild?: string;
+  initialen?: string;
+};
+
+export type BeratungTrustItem = {
+  label: string;
+  value: string;
+  stars?: boolean;
+};
+
+export type BeratungStelle = {
+  titel: string;
+  href?: string;
+};
+
+/** Zusätzliche Inhalte der Template-Familie Beratung / Kanzlei. */
+export type BeratungInhalt = {
+  theme: KanzleiTheme;
+  logoKuerzel: string;
+  untertitel: string;
+  oeffnungszeiten: string;
+  heroEyebrow: string;
+  heroTrust: {
+    avatars: { initialen: string; bild?: string }[];
+    zeile: string;
+    unterzeile: string;
+  };
+  stats: BeratungStat[];
+  aboutEyebrow: string;
+  aboutTitel: string;
+  aboutLead: string;
+  aboutText: string;
+  aboutBild?: string;
+  trustBar: BeratungTrustItem[];
+  team: BeratungTeamMitglied[];
+  career?: {
+    titel: string;
+    text: string;
+    stellen: BeratungStelle[];
+  };
+  ctaEyebrow: string;
+  ctaTitel: string;
+  ctaText: string;
+  ctaBild?: string;
+  footerText: string;
+};
+
 export type Branche = {
   name: string;
   familie: Familie;
@@ -59,6 +123,8 @@ export type Branche = {
   faq: FaqEintrag[];
   bilder: Bilder;
   farben: Farben;
+  beratung?: BeratungInhalt;
+  bau?: BauInhalt;
 };
 
 export type Lead = {
@@ -83,6 +149,8 @@ export type Lead = {
   faq?: FaqEintrag[];
   bilder?: Partial<Bilder>;
   abschnitte?: string[];
+  beratung?: Partial<BeratungInhalt>;
+  bau?: BauInhalt;
 };
 
 /** Zusammengeführte Vorschau: Lead-Angaben überschreiben Branchen-Defaults. */
@@ -108,6 +176,8 @@ export type Vorschau = {
   faq: FaqEintrag[];
   bilder: Bilder;
   abschnitte?: string[];
+  beratung?: BeratungInhalt;
+  bau?: BauInhalt;
 };
 
 export function getAllLeadSlugs(): string[] {
@@ -131,6 +201,22 @@ export function getBranche(name: string): Branche {
 }
 
 export function mergeLead(lead: Lead, branche: Branche): Vorschau {
+  const beratung =
+    branche.beratung || lead.beratung
+      ? ({
+          ...branche.beratung,
+          ...lead.beratung,
+          heroTrust: {
+            ...branche.beratung?.heroTrust,
+            ...lead.beratung?.heroTrust,
+          },
+          career:
+            lead.beratung?.career ?? branche.beratung?.career,
+        } as BeratungInhalt)
+      : undefined;
+
+  const bau = lead.bau ?? branche.bau;
+
   return {
     slug: lead.slug,
     familie: lead.familie,
@@ -160,6 +246,8 @@ export function mergeLead(lead: Lead, branche: Branche): Vorschau {
       galerie: lead.bilder?.galerie ?? branche.bilder.galerie,
     },
     abschnitte: lead.abschnitte,
+    beratung,
+    bau,
   };
 }
 

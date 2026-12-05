@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referenz: Vorschau Bau (Maler)</title>
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+.bau { --font-archivo: "Archivo"; }
+/* Platzhalter, bis echte Fotos da sind */
+.ph {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #dfe2de;
+  background-image: repeating-linear-gradient(135deg, rgba(23,38,58,0.05) 0 1px, transparent 1px 14px);
+}
+.ph span {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #5d6876;
+}
+.ph--dark { background-color: #44505c; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 16px); }
+.ph--dark span { color: #dfe4ea; top: 110px; bottom: auto; right: 24px; left: auto; }
+.ph--after { background-color: #eef0ec; }
+.ph--before { background-color: #b9b3a6; background-image: repeating-linear-gradient(45deg, rgba(60,50,30,0.12) 0 2px, transparent 2px 10px); }
+.ph--before span { color: #3e372b; }
+/* Umschalter nur für die Referenz */
+.switcher {
+  position: fixed; left: 16px; bottom: 16px; z-index: 100;
+  background: #fff; border: 1px solid #d3d7d2; padding: 12px 14px;
+  font: 13px/1.4 system-ui, sans-serif; color: #17263a; display: grid; gap: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+.switcher label { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 8px; }
+.switcher select { font: inherit; padding: 4px; }
+@media (max-width: 760px) { .switcher { bottom: 72px; left: 8px; padding: 8px; } }
+</style>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../bau.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .7-4.5 4.1 1.2 5.9L12 16.8l-5.3 2.9 1.2-5.9-4.5-4.1 6-.7z" fill="currentColor"/></symbol>
+  <symbol id="i-slider" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<div class="bau" id="site" data-base="tiefblau" data-accent="rot" data-ton="mittel">
+
+  <header class="b-header" id="header">
+    <div class="b-container">
+      <div class="b-header__block">
+        <div class="b-header__field">
+          <a class="b-logo" href="#top" aria-label="Malerbetrieb Brandt, zur Startseite">
+            <span class="b-logo__mark" aria-hidden="true">B</span>
+            <span class="b-logo__text"><span class="b-logo__name">BRANDT</span><span class="b-logo__sub">Malerbetrieb</span></span>
+          </a>
+        </div>
+        <nav class="b-header__field b-nav" aria-label="Hauptnavigation">
+          <ul>
+            <li><a href="#leistungen">Leistungen</a></li>
+            <li><a href="#referenzen">Referenzen</a></li>
+            <li><a href="#ueber">Über uns</a></li>
+            <li><a href="#karriere">Karriere</a></li>
+          </ul>
+        </nav>
+        <div class="b-header__field b-header__contact">
+          <a class="b-header__phone" href="tel:+4951112345600"><span>Anrufen</span><span>0511 123 456 0</span></a>
+          <a class="b-header__cta" href="#kontakt">Anfrage stellen <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="b-header__field b-header__field--burger" style="display:none" id="burgerField">
+          <button class="b-burger" type="button" aria-expanded="false" aria-controls="mobilenav" aria-label="Menü öffnen" id="burger"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+        </div>
+      </div>
+      <nav class="b-mobilenav" id="mobilenav" aria-label="Mobile Navigation">
+        <ul>
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#referenzen">Referenzen</a></li>
+          <li><a href="#ueber">Über uns</a></li>
+          <li><a href="#karriere">Karriere</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="b-hero" aria-labelledby="hero-title">
+      <div class="b-hero__media" aria-hidden="true"><div class="ph ph--dark"><span>Hero-Foto oder Video: Fassade im Streiflicht</span></div></div>
+      <div class="b-container">
+        <div class="b-hero__block">
+          <p class="b-label b-label--accent">Meisterbetrieb seit 1987</p>
+          <h1 class="b-display" id="hero-title">Malerbetrieb für Langenhagen und Hannover</h1>
+          <p class="b-lead">Innenräume, Fassaden und Böden aus einer Hand. Wir decken ab, arbeiten sauber und sind zum vereinbarten Termin da.</p>
+          <div class="b-hero__actions">
+            <a class="b-btn b-btn--primary" href="#kontakt">Kostenlose Besichtigung anfragen <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="b-btn b-btn--ghost" href="#referenzen">Projekte ansehen</a>
+          </div>
+          <div class="b-hero__meta">
+            <span class="b-avail">Freie Termine ab KW 3</span>
+            <span><span class="b-stars" aria-hidden="true">★★★★★</span> 4,9 bei 126 Google-Bewertungen</span>
+            <span><svg aria-hidden="true"><use href="#i-clock"/></svg> Antwort innerhalb von 24 Stunden</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vertrauensleiste -->
+    <section class="b-trust" aria-label="Zahlen und Nachweise">
+      <div class="b-container">
+        <div class="b-trust__grid">
+          <div class="b-trust__item"><span class="b-trust__value">1987</span><span class="b-trust__text">Meisterbetrieb, eingetragen bei der HWK Hannover</span></div>
+          <div class="b-trust__item"><span class="b-trust__value">4,9 <small>von 5</small></span><span class="b-trust__text">aus 126 Google-Bewertungen</span></div>
+          <div class="b-trust__item"><span class="b-trust__value">2.400+</span><span class="b-trust__text">Projekte in der Region Hannover</span></div>
+          <div class="b-trust__item"><span class="b-trust__value">14</span><span class="b-trust__text">Mitarbeitende, davon 3 Azubis</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leistungen -->
+    <section class="b-section b-raster" id="leistungen" aria-labelledby="leistungen-title">
+      <div class="b-container">
+        <div class="b-head">
+          <div>
+            <p class="b-label">Leistungen</p>
+            <h2 class="b-h2" id="leistungen-title">Alles, was ein Malerbetrieb können muss</h2>
+          </div>
+          <div class="b-head__aside">
+            <p class="b-small">Für Eigentümer, Mieter, Hausverwaltungen und Gewerbe. Jede Leistung bekommen Sie auch einzeln.</p>
+          </div>
+        </div>
+        <div class="b-services">
+          <a class="b-service" href="#kontakt">
+            <div class="b-service__media"><div class="ph"><span>Foto: Wohnraum frisch gestrichen</span></div></div>
+            <div class="b-service__body"><span class="b-num">01</span><h3 class="b-h3">Innenanstrich und Tapeten</h3><p>Wände, Decken und Treppenhäuser. Mit Abdecken, Spachteln und Endreinigung.</p><span class="b-service__more">Anfragen <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          </a>
+          <a class="b-service" href="#kontakt">
+            <div class="b-service__media"><div class="ph"><span>Foto: Fassade mit Gerüst</span></div></div>
+            <div class="b-service__body"><span class="b-num">02</span><h3 class="b-h3">Fassadenanstrich</h3><p>Reinigen, ausbessern, streichen. Inklusive Gerüst und Farbberatung vor Ort.</p><span class="b-service__more">Anfragen <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          </a>
+          <a class="b-service" href="#kontakt">
+            <div class="b-service__media"><div class="ph"><span>Foto: Fensterrahmen lackiert</span></div></div>
+            <div class="b-service__body"><span class="b-num">03</span><h3 class="b-h3">Lackierarbeiten</h3><p>Fenster, Türen, Treppen und Heizkörper. Langlebig und gleichmäßig.</p><span class="b-service__more">Anfragen <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          </a>
+          <a class="b-service" href="#kontakt">
+            <div class="b-service__media"><div class="ph"><span>Foto: Dämmplatten an Fassade</span></div></div>
+            <div class="b-service__body"><span class="b-num">04</span><h3 class="b-h3">Wärmedämmung</h3><p>Wärmedämmverbundsysteme für Bestand und Neubau, auf Wunsch mit Förderberatung.</p><span class="b-service__more">Anfragen <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          </a>
+          <a class="b-service" href="#kontakt">
+            <div class="b-service__media"><div class="ph"><span>Foto: Vinylboden verlegt</span></div></div>
+            <div class="b-service__body"><span class="b-num">05</span><h3 class="b-h3">Bodenbeläge</h3><p>Vinyl, Teppich und Designböden. Untergrund vorbereiten inklusive.</p><span class="b-service__more">Anfragen <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          </a>
+          <a class="b-service" href="#kontakt">
+            <div class="b-service__media"><div class="ph"><span>Foto: Kalkputz im Detail</span></div></div>
+            <div class="b-service__body"><span class="b-num">06</span><h3 class="b-h3">Gestaltung und Techniken</h3><p>Kalkputz, Spachteltechnik und Akzentwände für Räume mit Charakter.</p><span class="b-service__more">Anfragen <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Referenzen -->
+    <section class="b-section b-section--muted" id="referenzen" aria-labelledby="ref-title">
+      <div class="b-container">
+        <div class="b-head">
+          <div>
+            <p class="b-label">Referenzen</p>
+            <h2 class="b-h2" id="ref-title">Arbeiten aus der Nachbarschaft</h2>
+          </div>
+          <div class="b-head__aside">
+            <p class="b-small">Echte Projekte mit Ort und Jahr. Auf Wunsch nennen wir Ihnen Kunden in Ihrer Nähe als Ansprechpartner.</p>
+          </div>
+        </div>
+        <div class="b-refs">
+          <figure class="b-ref b-ref--wide">
+            <div class="b-ref__media"><div class="ph"><span>Foto: Altbau-Fassade nach Anstrich</span></div></div>
+            <figcaption><strong>Fassade Altbau</strong><span>Langenhagen · 2025</span></figcaption>
+          </figure>
+          <figure class="b-ref">
+            <div class="b-ref__media"><div class="ph"><span>Foto: Treppenhaus</span></div></div>
+            <figcaption><strong>Treppenhaus, 4 Etagen</strong><span>Hannover-List · 2025</span></figcaption>
+          </figure>
+          <figure class="b-ref">
+            <div class="b-ref__media"><div class="ph"><span>Foto: Wohnzimmer Kalkputz</span></div></div>
+            <figcaption><strong>Wohnzimmer in Kalkputz</strong><span>Isernhagen · 2024</span></figcaption>
+          </figure>
+          <figure class="b-ref">
+            <div class="b-ref__media"><div class="ph"><span>Foto: Bürofläche</span></div></div>
+            <figcaption><strong>Bürofläche, 600 m²</strong><span>Laatzen · 2024</span></figcaption>
+          </figure>
+          <figure class="b-ref">
+            <div class="b-ref__media"><div class="ph"><span>Foto: Haustür lackiert</span></div></div>
+            <figcaption><strong>Haustüren und Fenster</strong><span>Burgwedel · 2023</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modul: Vorher-Nachher -->
+    <section class="b-section" aria-labelledby="ba-title">
+      <div class="b-container">
+        <div class="b-head">
+          <div>
+            <p class="b-label">Vorher und nachher</p>
+            <h2 class="b-h2" id="ba-title">Eine Fassade in Garbsen, zwölf Arbeitstage später</h2>
+          </div>
+          <div class="b-head__aside"><p class="b-small">Ziehen Sie den Regler, um den Unterschied zu sehen.</p></div>
+        </div>
+        <div class="b-ba" id="ba" style="--pos:50%">
+          <div class="b-ba__img"><div class="ph ph--after"><span>Nachher</span></div></div>
+          <div class="b-ba__img b-ba__before"><div class="ph ph--before"><span>Vorher</span></div></div>
+          <div class="b-ba__line" aria-hidden="true"></div>
+          <div class="b-ba__handle" aria-hidden="true" style="left:var(--pos)"><svg><use href="#i-slider"/></svg></div>
+          <span class="b-ba__tag b-ba__tag--before" aria-hidden="true">Vorher</span>
+          <span class="b-ba__tag b-ba__tag--after" aria-hidden="true">Nachher</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Vergleich verschieben" id="baRange">
+        </div>
+      </div>
+    </section>
+
+    <!-- Über uns -->
+    <section class="b-section b-section--muted" id="ueber" aria-labelledby="ueber-title">
+      <div class="b-container">
+        <div class="b-about">
+          <div class="b-about__media"><div class="ph"><span>Porträt: Inhaber im Betrieb</span></div></div>
+          <div class="b-about__text">
+            <p class="b-label">Über uns</p>
+            <h2 class="b-h2" id="ueber-title">Ein Familienbetrieb in zweiter Generation</h2>
+            <p class="b-lead">Mein Vater hat den Betrieb 1987 gegründet. Heute arbeiten wir mit 14 Leuten für Privatkunden, Hausverwaltungen und Gewerbe in der Region.</p>
+            <ul class="b-facts">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Meisterbetrieb, Maler-Innung Hannover</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Schriftliches Festpreis-Angebot</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Abdecken und Endreinigung inklusive</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Fester Ansprechpartner pro Projekt</li>
+            </ul>
+            <blockquote class="b-quote">„Wir verlassen jede Baustelle so, wie wir sie vorgefunden haben. Nur schöner.“<footer>Thomas Brandt, Malermeister und Inhaber</footer></blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ablauf -->
+    <section class="b-section" aria-labelledby="ablauf-title">
+      <div class="b-container">
+        <div class="b-head">
+          <div>
+            <p class="b-label">Ablauf</p>
+            <h2 class="b-h2" id="ablauf-title">Von der Anfrage bis zur Abnahme</h2>
+          </div>
+        </div>
+        <ol class="b-steps">
+          <li class="b-step"><h3 class="b-h3">Anfrage</h3><p>Rufen Sie an oder schicken Sie uns Fotos. Wir melden uns innerhalb von 24 Stunden.</p></li>
+          <li class="b-step"><h3 class="b-h3">Besichtigung</h3><p>Wir kommen vorbei, messen auf und beraten Sie zu Farben und Material. Kostenlos.</p></li>
+          <li class="b-step"><h3 class="b-h3">Angebot</h3><p>Sie bekommen ein schriftliches Angebot zum Festpreis und einen festen Starttermin.</p></li>
+          <li class="b-step"><h3 class="b-h3">Ausführung</h3><p>Pünktlich, sauber und mit Abnahme gemeinsam mit Ihnen. Erst dann schreiben wir die Rechnung.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Bewertungen -->
+    <section class="b-section b-section--muted" aria-labelledby="bew-title">
+      <div class="b-container">
+        <div class="b-head">
+          <div>
+            <p class="b-label">Bewertungen</p>
+            <h2 class="b-h2" id="bew-title">4,9 von 5 bei 126 Google-Bewertungen</h2>
+          </div>
+          <div class="b-head__aside"><a class="b-link" href="#">Alle Bewertungen bei Google <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+        <div class="b-reviews">
+          <figure class="b-review"><span class="b-stars" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>Pünktlich angefangen, alles abgedeckt und nach drei Tagen fertig. Man hat nicht gemerkt, dass Handwerker im Haus waren.</blockquote><figcaption><strong>Sabine K.</strong>Wohnung in Langenhagen</figcaption></figure>
+          <figure class="b-review"><span class="b-stars" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>Wir betreuen 40 Objekte und arbeiten seit Jahren mit Brandt. Angebote kommen schnell, Termine werden gehalten.</blockquote><figcaption><strong>Hausverwaltung Meier</strong>Hannover</figcaption></figure>
+          <figure class="b-review"><span class="b-stars" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>Super Farbberatung für unsere Fassade. Das Ergebnis sieht genau so aus wie auf dem Muster.</blockquote><figcaption><strong>Familie Özdemir</strong>Einfamilienhaus in Isernhagen</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature: Einsatzkarte -->
+    <section class="b-section" id="einsatzgebiet" aria-labelledby="map-title">
+      <div class="b-container">
+        <div class="b-head">
+          <div>
+            <p class="b-label">Einsatzgebiet</p>
+            <h2 class="b-h2" id="map-title">Hier waren wir schon im Einsatz</h2>
+          </div>
+          <div class="b-head__aside"><p class="b-small">Wählen Sie einen Ort und sehen Sie, was wir dort zuletzt gemacht haben. Ihr Ort fehlt? Fragen Sie trotzdem.</p></div>
+        </div>
+        <div class="b-map">
+          <div class="b-map__canvas">
+            <svg id="mapSvg" role="img" aria-labelledby="mapSvgTitle"><title id="mapSvgTitle">Schematische Karte des Einsatzgebiets rund um Langenhagen mit Entfernungskreisen von 10, 20 und 30 Kilometern</title></svg>
+            <div class="b-map__scale"><span>Schematisch, Entfernungen ab Betriebssitz</span><span id="mapTotal"></span></div>
+          </div>
+          <div class="b-map__list">
+            <header><p class="b-label">Orte und Projekte</p></header>
+            <ul id="mapList"></ul>
+            <div class="b-map__detail" id="mapDetail" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Karriere -->
+    <section class="b-section b-section--dark" id="karriere" aria-labelledby="karriere-title">
+      <div class="b-container">
+        <div class="b-career">
+          <div>
+            <p class="b-label b-label--accent">Karriere</p>
+            <h2 class="b-h2" id="karriere-title">Wir suchen Leute, die gern ordentlich arbeiten</h2>
+            <p class="b-lead">Feste Teams, moderne Maschinen und Baustellen in der Region. Abends bist du zu Hause.</p>
+            <ul class="b-benefits">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Bezahlung über Tarif</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Freitags um 13 Uhr Feierabend</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Firmenwagen für Vorarbeiter</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Weiterbildung bis zum Meister</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Arbeitskleidung und Werkzeug</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Übernahme nach der Ausbildung</li>
+            </ul>
+          </div>
+          <div>
+            <ul class="b-jobs">
+              <li><a class="b-job" href="#"><div><strong>Maler und Lackierer (m/w/d)</strong><span>Vollzeit · ab sofort</span></div><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a class="b-job" href="#"><div><strong>Ausbildung Maler und Lackierer (m/w/d)</strong><span>Start August 2027 · auch Praktikum möglich</span></div><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a class="b-job" href="#"><div><strong>Vorarbeiter (m/w/d)</strong><span>Vollzeit · mit Firmenwagen</span></div><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            </ul>
+            <div class="b-career__cta">
+              <a class="b-btn b-btn--primary" href="#">In 2 Minuten bewerben <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="b-btn b-btn--outline-light" href="#"><svg aria-hidden="true"><use href="#i-chat"/></svg> Per WhatsApp</a>
+            </div>
+            <p class="b-small" style="margin-top:16px">Kein Anschreiben nötig. Lebenslauf reicht, ein Foto vom Zeugnis auch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="b-section" aria-labelledby="faq-title">
+      <div class="b-container">
+        <div class="b-head">
+          <div>
+            <p class="b-label">Häufige Fragen</p>
+            <h2 class="b-h2" id="faq-title">Gut zu wissen</h2>
+          </div>
+        </div>
+        <div class="b-faq">
+          <details><summary>Kostet die Besichtigung etwas? <svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Nein. Besichtigung, Aufmaß und Angebot sind kostenlos und unverbindlich.</p></details>
+          <details><summary>Wie schnell können Sie anfangen? <svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Aktuell haben wir freie Termine ab KW 3. Kleinere Arbeiten schieben wir oft dazwischen.</p></details>
+          <details><summary>Muss ich die Möbel selbst rausräumen? <svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Nein. Wir rücken Möbel ab, decken alles ab und räumen am Ende wieder ein.</p></details>
+          <details><summary>Arbeiten Sie auch für Hausverwaltungen? <svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Ja, etwa ein Drittel unserer Aufträge kommt von Hausverwaltungen und Gewerbe. Gern auch mit Rahmenvertrag.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt mit Foto-Anfrage -->
+    <section class="b-section b-section--muted" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="b-container">
+        <div class="b-head">
+          <div>
+            <p class="b-label b-label--accent">Anfrage</p>
+            <h2 class="b-h2" id="kontakt-title">Schicken Sie uns ein paar Fotos</h2>
+          </div>
+          <div class="b-head__aside"><p class="b-small">Mit Fotos können wir oft schon einen Preisrahmen nennen, bevor wir vorbeikommen.</p></div>
+        </div>
+        <div class="b-contact">
+          <form class="b-form" onsubmit="return false">
+            <fieldset class="b-chips b-form__full">
+              <legend>Worum geht es?</legend>
+              <label class="b-chip"><input type="checkbox" name="leistung" checked><span>Innenräume</span></label>
+              <label class="b-chip"><input type="checkbox" name="leistung"><span>Fassade</span></label>
+              <label class="b-chip"><input type="checkbox" name="leistung"><span>Lackierarbeiten</span></label>
+              <label class="b-chip"><input type="checkbox" name="leistung"><span>Dämmung</span></label>
+              <label class="b-chip"><input type="checkbox" name="leistung"><span>Boden</span></label>
+              <label class="b-chip"><input type="checkbox" name="leistung"><span>Sonstiges</span></label>
+            </fieldset>
+            <div class="b-field b-form__full"><label for="f-msg">Kurze Beschreibung</label><textarea id="f-msg" placeholder="Zum Beispiel: Wohnzimmer und Flur, etwa 60 m², Wände und Decken weiß"></textarea></div>
+            <label class="b-drop b-form__full"><svg aria-hidden="true"><use href="#i-upload"/></svg><div><strong>Fotos hinzufügen</strong><span>Bis zu 10 Bilder, direkt vom Handy</span></div><input type="file" accept="image/*" multiple aria-label="Fotos hinzufügen"></label>
+            <div class="b-field"><label for="f-name">Name</label><input id="f-name" autocomplete="name"></div>
+            <div class="b-field"><label for="f-tel">Telefon</label><input id="f-tel" type="tel" autocomplete="tel"></div>
+            <div class="b-field"><label for="f-mail">E-Mail</label><input id="f-mail" type="email" autocomplete="email"></div>
+            <div class="b-field"><label for="f-ort">PLZ und Ort</label><input id="f-ort" autocomplete="postal-code" placeholder="30851 Langenhagen"></div>
+            <div class="b-form__foot b-form__full">
+              <p>Wir nutzen Ihre Angaben nur für diese Anfrage. Mehr dazu in der Datenschutzerklärung.</p>
+              <button class="b-btn b-btn--primary" type="submit">Anfrage senden <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </form>
+          <aside class="b-contact__aside" aria-label="Direkter Kontakt">
+            <div class="b-contact__row"><span class="b-label">Telefon</span><a href="tel:+4951112345600">0511 123 456 0</a></div>
+            <div class="b-contact__row"><span class="b-label">WhatsApp</span><a href="#">0170 123 456 7</a></div>
+            <div class="b-contact__row"><span class="b-label">Betrieb</span><p>Walsroder Straße 1<br>30851 Langenhagen</p></div>
+            <div class="b-contact__row"><span class="b-label">Erreichbar</span><p>Mo bis Do 7 bis 16 Uhr<br>Fr 7 bis 13 Uhr</p></div>
+            <div class="b-promise"><strong>Antwort innerhalb von 24 Stunden</strong> an Werktagen, meist am selben Tag.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="b-footer">
+    <div class="b-container">
+      <div class="b-footer__grid">
+        <div>
+          <a class="b-logo" href="#top"><span class="b-logo__mark" aria-hidden="true">B</span><span class="b-logo__text"><span class="b-logo__name">BRANDT</span><span class="b-logo__sub">Malerbetrieb</span></span></a>
+          <p style="margin-top:16px;max-width:320px">Meisterbetrieb für Malerarbeiten in Langenhagen und der Region Hannover. Seit 1987.</p>
+        </div>
+        <div><h3>Leistungen</h3><ul><li><a href="#leistungen">Innenanstrich</a></li><li><a href="#leistungen">Fassade</a></li><li><a href="#leistungen">Lackierarbeiten</a></li><li><a href="#leistungen">Bodenbeläge</a></li></ul></div>
+        <div><h3>Betrieb</h3><ul><li><a href="#ueber">Über uns</a></li><li><a href="#referenzen">Referenzen</a></li><li><a href="#karriere">Karriere</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+        <div><h3>Kontakt</h3><ul><li><a href="tel:+4951112345600">0511 123 456 0</a></li><li><a href="mailto:info@maler-brandt.de">info@maler-brandt.de</a></li><li>Walsroder Straße 1</li><li>30851 Langenhagen</li></ul></div>
+      </div>
+      <div class="b-footer__bottom"><span>© 2026 Malerbetrieb Brandt</span><span><a href="#">Impressum</a> · <a href="#">Datenschutz</a></span></div>
+    </div>
+  </footer>
+
+  <nav class="b-mobilebar" aria-label="Schnellkontakt">
+    <a href="tel:+4951112345600"><svg aria-hidden="true"><use href="#i-phone"/></svg> Anrufen</a>
+    <a href="#"><svg aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp</a>
+    <a href="#kontakt">Anfrage <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </nav>
+</div>
+
+<div class="switcher" aria-label="Referenz-Umschalter">
+  <label>Basis <select id="sw-base"><option value="tiefblau">Tiefblau</option><option value="anthrazit">Anthrazit</option></select></label>
+  <label>Akzent <select id="sw-accent"><option value="rot">Rot</option><option value="orange">Orange</option><option value="gelb">Gelb</option><option value="blau">Blau</option><option value="gruen">Grün</option></select></label>
+  <label>Ton <select id="sw-ton"><option value="mittel">Mittel</option><option value="rau">Rau</option><option value="edel">Edel</option></select></label>
+</div>
+
+<script>
+/* Daten wie im Branchen-Paket: einsatzgebiet */
+var einsatzgebiet = {
+  sitz: { name: "Langenhagen", lat: 52.447, lng: 9.739 },
+  ringeKm: [10, 20, 30],
+  orte: [
+    { name: "Hannover", lat: 52.376, lng: 9.732, projekte: 980, zuletzt: "Treppenhaus, 4 Etagen, Hannover-List (2025)" },
+    { name: "Langenhagen", lat: 52.447, lng: 9.739, projekte: 610, zuletzt: "Fassade Altbau (2025)", sitz: true },
+    { name: "Isernhagen", lat: 52.433, lng: 9.853, projekte: 190, zuletzt: "Wohnzimmer in Kalkputz (2024)" },
+    { name: "Garbsen", lat: 52.418, lng: 9.598, projekte: 150, zuletzt: "Fassade Einfamilienhaus (2025)" },
+    { name: "Laatzen", lat: 52.315, lng: 9.800, projekte: 120, zuletzt: "Bürofläche, 600 m² (2024)" },
+    { name: "Burgwedel", lat: 52.493, lng: 9.858, projekte: 95, zuletzt: "Haustüren und Fenster (2023)" },
+    { name: "Wedemark", lat: 52.532, lng: 9.714, projekte: 80, zuletzt: "Kinderzimmer und Flur (2025)" },
+    { name: "Lehrte", lat: 52.372, lng: 9.977, projekte: 60, zuletzt: "Praxisräume (2024)" },
+    { name: "Burgdorf", lat: 52.446, lng: 10.006, projekte: 45, zuletzt: "Wohnung nach Auszug (2025)" },
+    { name: "Wunstorf", lat: 52.424, lng: 9.435, projekte: 40, zuletzt: "Fassade Reihenhaus (2024)" }
+  ]
+};
+
+(function () {
+  var site = document.getElementById("site");
+
+  /* Header-Zustand beim Scrollen */
+  var header = document.getElementById("header");
+  function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* Burger nur mobil sichtbar */
+  var burgerField = document.getElementById("burgerField");
+  var burger = document.getElementById("burger");
+  var mobilenav = document.getElementById("mobilenav");
+  var mq = window.matchMedia("(max-width: 760px)");
+  function syncBurger() { burgerField.style.display = mq.matches ? "flex" : "none"; if (!mq.matches) { mobilenav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); } }
+  mq.addEventListener("change", syncBurger); syncBurger();
+  burger.addEventListener("click", function () {
+    var open = mobilenav.classList.toggle("is-open");
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+  });
+  mobilenav.addEventListener("click", function (e) { if (e.target.tagName === "A") { mobilenav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); } });
+
+  /* Vorher-Nachher */
+  var ba = document.getElementById("ba");
+  document.getElementById("baRange").addEventListener("input", function (e) { ba.style.setProperty("--pos", e.target.value + "%"); });
+
+  /* Einsatzkarte */
+  var svgNS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("mapSvg");
+  var R = Math.max.apply(null, einsatzgebiet.ringeKm) + 4;
+  svg.setAttribute("viewBox", (-R) + " " + (-R * 0.8) + " " + (2 * R) + " " + (2 * R * 0.8));
+  var lat0 = einsatzgebiet.sitz.lat, lng0 = einsatzgebiet.sitz.lng;
+  function proj(lat, lng) { return { x: (lng - lng0) * Math.cos(lat0 * Math.PI / 180) * 111.32, y: -(lat - lat0) * 110.57 }; }
+  function el(name, attrs, parent) { var n = document.createElementNS(svgNS, name); for (var k in attrs) n.setAttribute(k, attrs[k]); (parent || svg).appendChild(n); return n; }
+  el("line", { x1: -R, y1: 0, x2: R, y2: 0, "class": "b-map__axis" });
+  el("line", { x1: 0, y1: -R, x2: 0, y2: R, "class": "b-map__axis" });
+  einsatzgebiet.ringeKm.forEach(function (km) {
+    el("circle", { cx: 0, cy: 0, r: km, "class": "b-map__ring" });
+    /* Beschriftung unten links auf dem Kreis, dort liegen selten Orte */
+    var a = km * Math.SQRT1_2;
+    var t = el("text", { x: -a - 0.5, y: a + 0.5, "text-anchor": "end", "class": "b-map__ringlabel" }); t.textContent = km + " km";
+  });
+  var maxP = Math.max.apply(null, einsatzgebiet.orte.map(function (o) { return o.projekte; }));
+  var list = document.getElementById("mapList");
+  var detail = document.getElementById("mapDetail");
+  var dots = [], buttons = [];
+  var total = einsatzgebiet.orte.reduce(function (s, o) { return s + o.projekte; }, 0);
+  document.getElementById("mapTotal").textContent = total.toLocaleString("de-DE") + " Projekte";
+  function select(i) {
+    dots.forEach(function (d, j) { d.classList.toggle("is-active", j === i); });
+    buttons.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === i)); });
+    var o = einsatzgebiet.orte[i];
+    detail.innerHTML = "<strong>" + o.name + "</strong>" + o.projekte.toLocaleString("de-DE") + " Projekte. Zuletzt: " + o.zuletzt;
+  }
+  einsatzgebiet.orte.forEach(function (o, i) {
+    var p = proj(o.lat, o.lng);
+    var r = 0.7 + 1.6 * Math.sqrt(o.projekte / maxP);
+    if (o.sitz) {
+      el("rect", { x: p.x - 1.4, y: p.y - 1.4, width: 2.8, height: 2.8, "class": "b-map__home" });
+      var ht = el("text", { x: p.x + 2.2, y: p.y - 1.6, "class": "b-map__hometext" }); ht.textContent = "Betrieb";
+      dots.push(el("circle", { cx: p.x, cy: p.y, r: 0, "class": "b-map__dot" }));
+    } else {
+      var d = el("circle", { cx: p.x, cy: p.y, r: r.toFixed(2), "class": "b-map__dot" });
+      d.addEventListener("click", function () { select(i); });
+      dots.push(d);
+      var t = el("text", { x: p.x + r + 0.6, y: p.y + 0.6, "class": "b-map__place" }); t.textContent = o.name;
+    }
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = "<span>" + o.name + "</span><span>" + o.projekte.toLocaleString("de-DE") + " Projekte</span>";
+    b.addEventListener("click", function () { select(i); });
+    b.addEventListener("mouseenter", function () { dots[i].classList.add("is-active"); });
+    b.addEventListener("mouseleave", function () { if (b.getAttribute("aria-pressed") !== "true") dots[i].classList.remove("is-active"); });
+    buttons.push(b); li.appendChild(b); list.appendChild(li);
+  });
+  select(0);
+
+  /* Umschalter */
+  [["sw-base", "base"], ["sw-accent", "accent"], ["sw-ton", "ton"]].forEach(function (pair) {
+    var s = document.getElementById(pair[0]);
+    s.addEventListener("change", function () { site.dataset[pair[1]] = s.value; });
+  });
+  var q = new URLSearchParams(location.search);
+  ["base", "accent", "ton"].forEach(function (k) { if (q.get(k)) { site.dataset[k] = q.get(k); document.getElementById("sw-" + k).value = q.get(k); } });
+})();
+</script>
+</body>
+</html>

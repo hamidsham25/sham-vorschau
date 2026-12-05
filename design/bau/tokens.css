@@ -1,0 +1,144 @@
+/* Vorschau Bau: Design Tokens
+   Gilt nur innerhalb von .bau, damit andere Template-Familien (Garten, Kanzlei usw.) nicht betroffen sind.
+
+   Drei Regler am selben Element:
+   data-base   = tiefblau (Standard) | anthrazit      → die zwei Hauptfarben
+   data-accent = rot (Standard) | orange | gelb | blau | gruen → Akzent, kommt aus dem Kundenlogo
+   data-ton    = mittel (Standard) | rau | edel       → Schriftbreite und Gewicht der Headlines
+
+   Eine Kundenfarbe, die in keinem Preset steckt, wird im Branchen-Paket als
+   --accent-600/700/50, --accent-on-dark, --accent-text und --on-accent gesetzt
+   (inline style am .bau-Element). --accent-text ist die Akzentfarbe für Schrift auf Weiß
+   und muss mindestens 4,5:1 Kontrast haben, bei Gelb und Orange also deutlich dunkler. */
+
+.bau {
+  /* Hauptfarbe hell: Flächen */
+  --surface-0: #ffffff;
+  --surface-50: #f2f3f1;
+  --surface-100: #e5e7e3;
+  --line-200: #d3d7d2;
+  --line-300: #b7bdb8;
+
+  /* Hauptfarbe dunkel: Text */
+  --ink-900: #17263a;
+  --ink-700: #3a4859;
+  --ink-500: #5d6876;
+
+  /* Hauptfarbe dunkel: Sektionen */
+  --night-900: #1e2f44;
+  --night-800: #283b53;
+  --night-600: #3d516b;
+  --night-300: #b8c2cf;
+  --on-dark: #ffffff;
+  --overlay: rgba(14, 24, 36, 0.5);
+
+  /* Akzent: Signalrot (Standard für die Maler-Demo) */
+  --accent-600: #d0342c;
+  --accent-700: #ad2922;
+  --accent-50: #fbecea;
+  --accent-on-dark: #ff8a7f;
+  --accent-text: #ad2922;
+  --on-accent: #ffffff;
+
+  /* Fokus bleibt immer dunkel bzw. weiß, damit er auch bei Gelb sichtbar ist */
+  --focus-ring: var(--ink-900);
+  --focus-ring-dark: #ffffff;
+
+  /* Status */
+  --ok-600: #2f7a3e;
+
+  /* Schrift: --font-archivo kommt aus next/font (Archivo, Achsen wght + wdth) */
+  --font-sans: var(--font-archivo), "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --display-wght: 760;
+  --display-wdth: 88;
+  --label-wdth: 112;
+
+  /* Abstände */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Radien: eckig, nur Punkte und Avatare sind rund */
+  --radius-0: 0px;
+  --radius-full: 9999px;
+
+  /* Schatten: sparsam, nur für schwebende Blöcke über Fotos */
+  --shadow-block: 0 1px 2px rgba(23, 38, 58, 0.06), 0 16px 40px rgba(23, 38, 58, 0.12);
+
+  /* Layout */
+  --container-max: 1280px;
+  --gutter: 24px;
+  --text-max: 620px;
+  --header-height: 84px;
+}
+
+/* Zweite Basis für Logos, die sich mit Blau beißen (Grün, Braun, Violett) */
+.bau[data-base="anthrazit"] {
+  --surface-50: #f3f3f1;
+  --surface-100: #e6e6e3;
+  --line-200: #d6d6d2;
+  --line-300: #bcbcb7;
+  --ink-900: #1f2225;
+  --ink-700: #43474c;
+  --ink-500: #62676d;
+  --night-900: #24272a;
+  --night-800: #2f3337;
+  --night-600: #484d53;
+  --night-300: #c1c5c9;
+  --overlay: rgba(20, 22, 24, 0.5);
+}
+
+/* Akzent-Presets */
+.bau[data-accent="orange"] {
+  --accent-600: #e8641b;
+  --accent-700: #dd5a12;
+  --accent-50: #fdf0e7;
+  --accent-on-dark: #f59a5e;
+  --accent-text: #b3470b;
+  --on-accent: #1a1a1a;
+}
+
+.bau[data-accent="gelb"] {
+  --accent-600: #f2c230;
+  --accent-700: #e8b61c;
+  --accent-50: #fdf6de;
+  --accent-on-dark: #f2c230;
+  --accent-text: #8a6a00;
+  --on-accent: #1a1a1a;
+}
+
+.bau[data-accent="blau"] {
+  --accent-600: #2c6eb5;
+  --accent-700: #235a96;
+  --accent-50: #e9f1fa;
+  --accent-on-dark: #8fbbea;
+  --accent-text: #235a96;
+  --on-accent: #ffffff;
+}
+
+.bau[data-accent="gruen"] {
+  --accent-600: #2f7a3e;
+  --accent-700: #256232;
+  --accent-50: #eaf3ec;
+  --accent-on-dark: #8fcf9b;
+  --accent-text: #256232;
+  --on-accent: #ffffff;
+}
+
+/* Tonalität: gleiche Schrift, andere Breite und Stärke */
+.bau[data-ton="rau"] {
+  --display-wght: 820;
+  --display-wdth: 72;
+}
+
+.bau[data-ton="edel"] {
+  --display-wght: 540;
+  --display-wdth: 106;
+}

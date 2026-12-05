@@ -7,15 +7,29 @@ Jede Familie ist ein eigenes Template mit eigenem Layout. Die Branchen darin unt
 ## Übersicht
 
 | Familie | Demo | Branchen | Stand |
-| --- | --- | --- | --- |
+
+
 | Garten und Außenanlagen | `/demo/garten` | Garten- und Landschaftsbau, Baumfällung und Baumpflege, Pflasterarbeiten, Zaunbau | In Arbeit (aus Galabau-Projekt) |
+
+
 | Beratung und Verwaltung | `/demo/beratung` | Steuerberater, Hausverwaltung, Immobilienmakler, Bestatter | Als Nächstes, Start mit Steuerberater |
+
+
 | Bau und Ausbau | `/demo/bau` | Außen: Dachdecker, Zimmerei, Fensterbau, Metallbau. Innen: Malerbetrieb, Fliesenleger, Bodenleger, Badsanierung, Tischlerei | Offen |
+
+
 | Haustechnik und Energie | `/demo/technik` | Sanitär und Heizung, Elektriker, Photovoltaik | Offen |
+
+
 | Hausdienste | `/demo/hausdienste` | Planbar: Gebäudereinigung, Hausmeisterservice, Umzug, Entrümpelung. Akut: Schädlingsbekämpfung | Offen |
+
+
 | Betreuung und Gesundheit | `/demo/betreuung` | Pflegedienst, Alltagshilfe, Physiotherapie | Offen |
+
+
 | Auto und Mobilität | `/demo/auto` | Kfz-Werkstatt, Autohändler, Fahrschule | Offen |
 | Erlebnis und Genuss | `/demo/erlebnis` | Catering, Eventlocation, Kosmetikstudio | Offen |
+
 
 Reihenfolge ist frei. Garten, Bau, Technik und Hausdienste decken zusammen 21 der 34 Branchen aus dem Lead-Skript ab.
 

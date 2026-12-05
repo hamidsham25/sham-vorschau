@@ -1,4 +1,8 @@
+import maler from "@/content/bau/maler";
+import steuerberater from "@/content/beratung/steuerberater";
 import gartenUndLandschaftsbau from "@/content/branchen/garten-und-landschaftsbau";
+import demoBau from "@/content/leads/demo-bau";
+import demoBeratung from "@/content/leads/demo-beratung";
 import demoGarten from "@/content/leads/demo-garten";
 import { mergeLead, type Familie, type Vorschau } from "@/lib/lead";
 
@@ -56,15 +60,7 @@ function demoFuer(
 /** Neutrale Demo-Inhalte pro Familie, nur für /demo/[familie] */
 export const demoVorschaue: Record<Familie, Vorschau> = {
   garten: mergeLead(demoGarten, gartenUndLandschaftsbau),
-  bau: demoFuer(
-    "bau",
-    "Demo Bau",
-    "Bauen, das hält.",
-    "Beispielseite für die Template-Familie Bau: Sanierung, Ausbau und Rohbau.",
-    "Sanierung",
-    "Fachgerechte Sanierung und Modernisierung von Wohn- und Gewerberäumen.",
-    { dunkel: "#1c1c1c", hell: "#ffffff", akzent: "#c45c26" },
-  ),
+  bau: mergeLead(demoBau, maler),
   technik: demoFuer(
     "technik",
     "Demo Technik",
@@ -92,15 +88,7 @@ export const demoVorschaue: Record<Familie, Vorschau> = {
     "Persönliche Unterstützung im Alltag, verlässlich und auf Augenhöhe.",
     { dunkel: "#3b2f2f", hell: "#faf7f5", akzent: "#b45309" },
   ),
-  beratung: demoFuer(
-    "beratung",
-    "Demo Beratung",
-    "Klarheit für Ihre Entscheidung.",
-    "Beispielseite für die Template-Familie Beratung: Coaching, Beratung und Begleitung.",
-    "Erstberatung",
-    "Strukturierte Beratung zu Ihrem Anliegen mit konkreten nächsten Schritten.",
-    { dunkel: "#1e1b4b", hell: "#f5f3ff", akzent: "#4f46e5" },
-  ),
+  beratung: mergeLead(demoBeratung, steuerberater),
   auto: demoFuer(
     "auto",
     "Demo Auto",
@@ -124,3 +112,98 @@ export const demoVorschaue: Record<Familie, Vorschau> = {
 export function getDemoVorschau(familie: Familie): Vorschau {
   return demoVorschaue[familie];
 }
+
+export type DemoEintrag = {
+  familie: Familie;
+  name: string;
+  pfad: string;
+  branchen: string[];
+  /** Eigene Gestaltung vorhanden (kein Platzhalter). */
+  verfuegbar: boolean;
+};
+
+/** Übersicht für die Dev-Startseite; Reihenfolge wie in Template-Familien.md. */
+export const demoListe: DemoEintrag[] = [
+  {
+    familie: "garten",
+    name: "Garten und Außenanlagen",
+    pfad: "/demo/garten",
+    branchen: [
+      "Garten- und Landschaftsbau",
+      "Baumfällung und Baumpflege",
+      "Pflasterarbeiten",
+      "Zaunbau",
+    ],
+    verfuegbar: true,
+  },
+  {
+    familie: "beratung",
+    name: "Beratung und Verwaltung",
+    pfad: "/demo/beratung",
+    branchen: [
+      "Steuerberater",
+      "Hausverwaltung",
+      "Immobilienmakler",
+      "Bestatter",
+    ],
+    verfuegbar: true,
+  },
+  {
+    familie: "bau",
+    name: "Bau und Ausbau",
+    pfad: "/demo/bau",
+    branchen: [
+      "Dachdecker",
+      "Zimmerei",
+      "Fensterbau",
+      "Metallbau",
+      "Malerbetrieb",
+      "Fliesenleger",
+      "Bodenleger",
+      "Badsanierung",
+      "Tischlerei",
+    ],
+    verfuegbar: true,
+  },
+  {
+    familie: "technik",
+    name: "Haustechnik und Energie",
+    pfad: "/demo/technik",
+    branchen: ["Sanitär und Heizung", "Elektriker", "Photovoltaik"],
+    verfuegbar: false,
+  },
+  {
+    familie: "hausdienste",
+    name: "Hausdienste",
+    pfad: "/demo/hausdienste",
+    branchen: [
+      "Gebäudereinigung",
+      "Hausmeisterservice",
+      "Umzug",
+      "Entrümpelung",
+      "Schädlingsbekämpfung",
+    ],
+    verfuegbar: false,
+  },
+  {
+    familie: "betreuung",
+    name: "Betreuung und Gesundheit",
+    pfad: "/demo/betreuung",
+    branchen: ["Pflegedienst", "Alltagshilfe", "Physiotherapie"],
+    verfuegbar: false,
+  },
+  {
+    familie: "auto",
+    name: "Auto und Mobilität",
+    pfad: "/demo/auto",
+    branchen: ["Kfz-Werkstatt", "Autohändler", "Fahrschule"],
+    verfuegbar: false,
+  },
+  {
+    familie: "erlebnis",
+    name: "Erlebnis und Genuss",
+    pfad: "/demo/erlebnis",
+    branchen: ["Catering", "Eventlocation", "Kosmetikstudio"],
+    verfuegbar: false,
+  },
+];

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getDemoVorschau } from "@/content/demos";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function DemoPage({ params }: Props) {
+async function DemoInhalt({ params }: Props) {
   const { familie } = await params;
   if (!istFamilie(familie)) {
     notFound();
@@ -40,4 +41,12 @@ export default async function DemoPage({ params }: Props) {
   const data = getDemoVorschau(familie);
   const Template = getTemplate(familie);
   return <Template data={data} vorschauHinweis />;
+}
+
+export default function DemoPage({ params }: Props) {
+  return (
+    <Suspense fallback={null}>
+      <DemoInhalt params={params} />
+    </Suspense>
+  );
 }

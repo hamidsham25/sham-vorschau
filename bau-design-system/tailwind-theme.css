@@ -1,0 +1,31 @@
+/* Tailwind v4: in app/globals.css NACH @import "tailwindcss"; einfügen.
+   Ergibt Klassen wie bg-bau-accent, text-bau-ink-700, border-bau-line, font-bau.
+   Die Werte kommen aus tokens.css und wechseln automatisch mit data-base, data-accent und data-ton.
+   Nur innerhalb von .bau verwenden. */
+
+@theme inline {
+  --color-bau-surface: var(--surface-0);
+  --color-bau-surface-50: var(--surface-50);
+  --color-bau-surface-100: var(--surface-100);
+  --color-bau-line: var(--line-200);
+  --color-bau-line-strong: var(--line-300);
+
+  --color-bau-ink-900: var(--ink-900);
+  --color-bau-ink-700: var(--ink-700);
+  --color-bau-ink-500: var(--ink-500);
+
+  --color-bau-night-900: var(--night-900);
+  --color-bau-night-800: var(--night-800);
+  --color-bau-night-600: var(--night-600);
+  --color-bau-night-300: var(--night-300);
+  --color-bau-on-dark: var(--on-dark);
+
+  --color-bau-accent: var(--accent-600);
+  --color-bau-accent-hover: var(--accent-700);
+  --color-bau-accent-soft: var(--accent-50);
+  --color-bau-accent-text: var(--accent-text);
+  --color-bau-accent-on-dark: var(--accent-on-dark);
+  --color-bau-on-accent: var(--on-accent);
+
+  --font-bau: var(--font-sans);
+}

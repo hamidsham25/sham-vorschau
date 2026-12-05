@@ -1,0 +1,70 @@
+/* Vorschau Kanzlei: Design Tokens
+   Gilt nur innerhalb von .kanzlei, damit andere Template-Familien (Garten usw.) nicht betroffen sind.
+   Theme per data-theme am selben Element: kanzleirot (Standard), navy, messing. */
+
+.kanzlei {
+  /* Flächen */
+  --surface-0: #ffffff;
+  --surface-50: #f5f4f1;
+  --surface-100: #eae8e3;
+  --line-200: #dedbd5;
+
+  /* Text */
+  --ink-900: #16191d;
+  --ink-700: #3a4048;
+  --ink-500: #646a73;
+
+  /* Dunkle Sektionen */
+  --night-900: #16191d;
+  --night-800: #23272d;
+  --night-300: #c9cdd2;
+  --on-dark: #ffffff;
+  --overlay: rgba(22, 25, 29, 0.64);
+
+  /* Akzent: Kanzleirot (Standard) */
+  --accent-600: #9e1b1e;
+  --accent-700: #7e1518;
+  --accent-50: #f7ebeb;
+  --on-accent: #ffffff;
+  --focus-ring: var(--accent-600);
+
+  /* Schrift: --font-dm-sans kommt aus next/font */
+  --font-sans: var(--font-dm-sans, "DM Sans"), "Helvetica Neue", Arial, sans-serif;
+
+  /* Abstände */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Radien */
+  --radius-0: 0px;
+  --radius-sm: 2px;
+  --radius-full: 9999px;
+
+  /* Schatten */
+  --shadow-card: 0 1px 2px rgba(22, 25, 29, 0.06), 0 12px 32px rgba(22, 25, 29, 0.08);
+
+  /* Layout */
+  --container-max: 1200px;
+  --text-max: 640px;
+  --header-height: 88px;
+}
+
+.kanzlei[data-theme="navy"] {
+  --accent-600: #1e3a5f;
+  --accent-700: #152a45;
+  --accent-50: #eaeff5;
+}
+
+.kanzlei[data-theme="messing"] {
+  --accent-600: #7a5e2e;
+  --accent-700: #634c25;
+  --accent-50: #f4efe6;
+}

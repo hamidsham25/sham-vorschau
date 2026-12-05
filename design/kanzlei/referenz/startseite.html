@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referenz: Startseite Kanzlei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../kanzlei.css">
+<style>
+  body { margin: 0; }
+  .themeswitch { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; gap: 4px; background: #fff; border: 1px solid #dedbd5; padding: 4px; font: 500 13px/1 system-ui, sans-serif; }
+  .themeswitch button { border: 0; background: none; padding: 8px 10px; cursor: pointer; }
+  .themeswitch button[aria-pressed="true"] { background: #16191d; color: #fff; }
+</style>
+</head>
+<body>
+<div class="kanzlei" data-theme="kanzleirot" id="root">
+
+<div class="k-topbar"><div class="k-topbar__inner">
+  <div class="k-topbar__group">
+    <span class="k-topbar__item">Telefon <strong>0511 123 456 0</strong></span>
+    <span class="k-topbar__item">Mo bis Do 8 bis 17 Uhr, Fr 8 bis 14 Uhr</span>
+  </div>
+  <div class="k-topbar__group">
+    <span class="k-topbar__item">Musterstraße 12, 30159 Hannover</span>
+    <a class="k-topbar__portal" href="#">Mandantenportal</a>
+  </div>
+</div></div>
+
+<header class="k-header"><div class="k-header__inner">
+  <a class="k-logo" href="#"><span class="k-logo__mark">MK</span><span class="k-logo__text"><span class="k-logo__name">Müller &amp; Kollegen</span><span class="k-logo__sub">Steuerberatung</span></span></a>
+  <nav class="k-nav"><a href="#" aria-current="page">Kanzlei</a><a href="#leistungen">Leistungen</a><a href="#team">Team</a><a href="#karriere">Karriere</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="k-btn k-btn--primary" href="#kontakt">Termin vereinbaren <svg class="k-btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
+</div></header>
+
+<section class="k-hero">
+  <div class="k-hero__media" aria-hidden="true"></div>
+  <div class="k-hero__inner">
+    <div>
+      <span class="k-eyebrow k-eyebrow--on-dark">Steuerberatung in Hannover seit 1998</span>
+      <h1 class="k-hero__title">Steuern mit Klarheit, Erfahrung und Vertrauen.</h1>
+      <p class="k-hero__text">Wir begleiten Unternehmen, Selbstständige und Privatpersonen persönlich und digital über DATEV.</p>
+      <div class="k-hero__actions">
+        <a class="k-btn k-btn--light" href="#kontakt">Erstgespräch anfragen <svg class="k-btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
+        <a class="k-btn k-btn--outline-light" href="#leistungen">Leistungen ansehen</a>
+      </div>
+    </div>
+    <div class="k-hero__trust">
+      <div class="k-avatars"><span class="k-avatar">AM</span><span class="k-avatar">JK</span><span class="k-avatar">SB</span></div>
+      <div class="k-trust-text">Über 800 Mandanten<span>vertrauen uns</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="k-section" style="padding-bottom:0"><div class="k-container">
+  <div class="k-stats">
+    <div class="k-stat"><div class="k-stat__value">25<em>+</em></div><div class="k-stat__label">Jahre am Markt</div></div>
+    <div class="k-stat"><div class="k-stat__value">800<em>+</em></div><div class="k-stat__label">Mandanten</div></div>
+    <div class="k-stat"><div class="k-stat__value">14</div><div class="k-stat__label">Mitarbeitende</div></div>
+    <div class="k-stat"><div class="k-stat__value">4,9</div><div class="k-stat__label">Google-Bewertung</div></div>
+  </div>
+</div></section>
+
+<section class="k-section"><div class="k-container k-about">
+  <div class="k-about__media" aria-hidden="true"></div>
+  <div class="k-about__body">
+    <div><span class="k-eyebrow">Über die Kanzlei</span><h2 class="k-h2" style="margin-top:8px">Persönlich beraten, digital organisiert.</h2></div>
+    <p class="k-lead">Seit über 25 Jahren betreuen wir Mandanten in Hannover und der Region. Inhabergeführt, mit festen Ansprechpartnern und kurzen Wegen.</p>
+    <p style="margin:0">Unsere Schwerpunkte sind mittelständische Unternehmen, Heilberufe und Existenzgründer. Belege, Auswertungen und Termine laufen digital über DATEV, das Gespräch bleibt persönlich.</p>
+    <div><a class="k-btn k-btn--secondary" href="#team">Team kennenlernen <svg class="k-btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a></div>
+  </div>
+</div></section>
+
+<section class="k-section k-section--alt" id="leistungen"><div class="k-container">
+  <div class="k-section__head">
+    <div><span class="k-eyebrow">Leistungen</span><h2 class="k-h2">Wobei wir Sie unterstützen</h2></div>
+    <a class="k-btn k-btn--link" href="#">Alle Leistungen <svg class="k-btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
+  </div>
+  <div class="k-grid-3">
+    <a class="k-service" href="#"><div class="k-service__media"></div><div class="k-service__body"><h3 class="k-service__title">Finanzbuchhaltung</h3><p class="k-service__text">Digitale Buchhaltung über DATEV, monatlich und termingerecht.</p><span class="k-service__more">Mehr erfahren <svg class="k-btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></span></div></a>
+    <a class="k-service" href="#"><div class="k-service__media"></div><div class="k-service__body"><h3 class="k-service__title">Jahresabschluss</h3><p class="k-service__text">Bilanz, Gewinnermittlung und Steuererklärungen aus einer Hand.</p><span class="k-service__more">Mehr erfahren <svg class="k-btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></span></div></a>
+    <a class="k-service" href="#"><div class="k-service__media"></div><div class="k-service__body"><h3 class="k-service__title">Lohnabrechnung</h3><p class="k-service__text">Gehälter, Meldungen und Bescheinigungen für Ihre Mitarbeitenden.</p><span class="k-service__more">Mehr erfahren <svg class="k-btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></span></div></a>
+  </div>
+</div></section>
+
+<section style="padding:var(--space-12) 0"><div class="k-container">
+  <div class="k-trustbar">
+    <div class="k-trustbar__item"><span class="k-trustbar__label">Mitglied</span><span class="k-trustbar__value">Steuerberaterkammer Niedersachsen</span></div>
+    <div class="k-trustbar__item"><span class="k-trustbar__label">Partner</span><span class="k-trustbar__value">DATEV eG</span></div>
+    <div class="k-trustbar__item"><span class="k-trustbar__label">Google</span><span class="k-trustbar__value"><span class="k-stars">★★★★★</span> 4,9 von 5</span></div>
+    <div class="k-trustbar__item"><span class="k-trustbar__label">Seit</span><span class="k-trustbar__value">1998 in Hannover</span></div>
+  </div>
+</div></section>
+
+<section class="k-section" id="team" style="padding-top:var(--space-12)"><div class="k-container">
+  <div class="k-section__head"><div><span class="k-eyebrow">Ihr Team</span><h2 class="k-h2">Feste Ansprechpartner statt Hotline</h2></div></div>
+  <div class="k-split">
+    <div class="k-grid-3" style="grid-template-columns:repeat(2,1fr)">
+      <div class="k-team"><div class="k-team__photo"></div><div><h3 class="k-team__name">Anna Müller</h3><div class="k-team__role">Steuerberaterin, Partnerin</div><div class="k-team__meta">Fachberaterin für Unternehmensnachfolge</div></div></div>
+      <div class="k-team"><div class="k-team__photo"></div><div><h3 class="k-team__name">Jonas Krüger</h3><div class="k-team__role">Steuerberater</div><div class="k-team__meta">Schwerpunkt Heilberufe</div></div></div>
+    </div>
+    <div class="k-career" id="karriere">
+      <h2 class="k-career__title">Karriere</h2>
+      <p class="k-career__text">Verstärken Sie unser Team und wachsen Sie in einer modernen, digitalen Kanzlei.</p>
+      <ul class="k-career__list">
+        <li><a href="#">Steuerfachangestellte (m/w/d) <svg class="k-btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a></li>
+        <li><a href="#">Ausbildung (m/w/d) <svg class="k-btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a></li>
+        <li><a href="#">Steuerberater (m/w/d) <svg class="k-btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="k-section k-section--alt"><div class="k-container" style="display:grid;grid-template-columns:1fr 1.6fr;gap:var(--space-16)">
+  <div><span class="k-eyebrow">Häufige Fragen</span><h2 class="k-h2" style="margin-top:8px">Was Mandanten uns oft fragen</h2></div>
+  <div class="k-faq">
+    <details open><summary>Was kostet ein Steuerberater?</summary><p class="k-faq__answer">Die Vergütung richtet sich nach der Steuerberatervergütungsverordnung (StBVV). Im Erstgespräch nennen wir Ihnen einen klaren Rahmen.</p></details>
+    <details><summary>Wie funktioniert der Wechsel zu Ihnen?</summary><p class="k-faq__answer">Wir übernehmen die Unterlagen von Ihrer bisherigen Kanzlei und kümmern uns um alle Formalitäten.</p></details>
+    <details><summary>Arbeiten Sie digital?</summary><p class="k-faq__answer">Ja, Belege laden Sie bequem über DATEV Unternehmen online hoch.</p></details>
+  </div>
+</div></section>
+
+<section class="k-cta"><div class="k-cta__inner">
+  <div>
+    <span class="k-eyebrow k-eyebrow--on-dark">Ihr nächster Schritt</span>
+    <h2 class="k-cta__title">Lernen wir uns kennen.</h2>
+    <p class="k-cta__text">Im kostenlosen Erstgespräch klären wir, wie wir Sie unterstützen können. Auch beim Wechsel Ihres Steuerberaters.</p>
+  </div>
+  <div class="k-cta__contact">
+    <div><div class="k-small" style="color:var(--night-300)">Direkt anrufen</div><div class="k-cta__phone">0511 123 456 0</div></div>
+    <a class="k-btn k-btn--light" href="#kontakt">Erstgespräch anfragen <svg class="k-btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
+  </div>
+</div></section>
+
+<section class="k-section" id="kontakt"><div class="k-container">
+  <div class="k-contact">
+    <div class="k-contact__info">
+      <span class="k-eyebrow">Kontakt</span>
+      <h2 class="k-h2">So erreichen Sie uns</h2>
+      <dl style="margin:0">
+        <div class="k-contact__row"><dt>Telefon</dt><dd>0511 123 456 0</dd></div>
+        <div class="k-contact__row"><dt>E-Mail</dt><dd>kanzlei@mueller-kollegen.de</dd></div>
+        <div class="k-contact__row"><dt>Adresse</dt><dd>Musterstraße 12, 30159 Hannover</dd></div>
+        <div class="k-contact__row"><dt>Zeiten</dt><dd>Mo bis Do 8 bis 17 Uhr, Fr 8 bis 14 Uhr</dd></div>
+      </dl>
+    </div>
+    <form class="k-contact__form" onsubmit="return false">
+      <label class="k-field">Name<input type="text" placeholder="Vor- und Nachname"></label>
+      <label class="k-field">E-Mail oder Telefon<input type="text"></label>
+      <label class="k-field">Ihr Anliegen<textarea rows="3"></textarea></label>
+      <button class="k-btn k-btn--primary" type="submit" style="align-self:flex-start">Anfrage senden <svg class="k-btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></button>
+      <span class="k-small">Wir melden uns innerhalb eines Werktags.</span>
+    </form>
+  </div>
+</div></section>
+
+<footer class="k-footer">
+  <div class="k-footer__inner">
+    <div><a class="k-logo" href="#"><span class="k-logo__mark">MK</span><span class="k-logo__text"><span class="k-logo__name" style="color:var(--on-dark)">Müller &amp; Kollegen</span><span class="k-logo__sub" style="color:var(--night-300)">Steuerberatung</span></span></a><p style="max-width:280px;margin-top:16px">Steuerberatung für Unternehmen und Privatpersonen in Hannover.</p></div>
+    <div><h4>Kanzlei</h4><ul><li>Über uns</li><li>Team</li><li>Karriere</li></ul></div>
+    <div><h4>Leistungen</h4><ul><li>Finanzbuchhaltung</li><li>Jahresabschluss</li><li>Lohnabrechnung</li></ul></div>
+    <div><h4>Kontakt</h4><ul><li>0511 123 456 0</li><li>Musterstraße 12</li><li>30159 Hannover</li></ul></div>
+  </div>
+  <div class="k-footer__bottom"><span>© 2026 Müller &amp; Kollegen</span><span>Impressum · Datenschutz</span></div>
+</footer>
+
+</div>
+<div class="themeswitch" role="group" aria-label="Theme">
+  <button data-t="kanzleirot" aria-pressed="true">Kanzleirot</button>
+  <button data-t="navy" aria-pressed="false">Navy</button>
+  <button data-t="messing" aria-pressed="false">Messing</button>
+</div>
+<script>
+  const root = document.getElementById('root');
+  const p = new URLSearchParams(location.search).get('theme');
+  function set(t) { root.dataset.theme = t; document.querySelectorAll('.themeswitch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); }
+  if (p) set(p);
+  document.querySelectorAll('.themeswitch button').forEach(b => b.onclick = () => set(b.dataset.t));
+</script>
+</body>
+</html>

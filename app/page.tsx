@@ -6,15 +6,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-function ProduktionsStartseite() {
-  return (
-    <main style={{ padding: "2rem", fontFamily: "system-ui, sans-serif" }}>
-      <p>Vorschau-Server von Sham Studio</p>
-    </main>
-  );
-}
-
-function DevDemoUebersicht() {
+export default function Home() {
   const verfuegbar = demoListe.filter((d) => d.verfuegbar);
   const geplant = demoListe.filter((d) => !d.verfuegbar);
 
@@ -78,11 +70,4 @@ function DevDemoUebersicht() {
       </ul>
     </main>
   );
-}
-
-export default function Home() {
-  if (process.env.NODE_ENV === "development") {
-    return <DevDemoUebersicht />;
-  }
-  return <ProduktionsStartseite />;
 }

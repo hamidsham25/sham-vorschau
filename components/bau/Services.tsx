@@ -11,7 +11,7 @@ type ServicesProps = {
 export function Services({ titel, aside, leistungen }: ServicesProps) {
   return (
     <section
-      className="b-section b-raster"
+      className="b-section"
       id="leistungen"
       aria-labelledby="leistungen-title"
     >
@@ -29,9 +29,11 @@ export function Services({ titel, aside, leistungen }: ServicesProps) {
         </Reveal>
         <div className="b-services">
           {leistungen.map((leistung, index) => (
-            <Reveal key={leistung.nummer} stagger={index}>
-              <ServiceCard leistung={leistung} />
-            </Reveal>
+            <ServiceCard
+              key={leistung.nummer}
+              leistung={leistung}
+              stagger={index}
+            />
           ))}
         </div>
       </div>

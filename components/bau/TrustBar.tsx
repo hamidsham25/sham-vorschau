@@ -1,3 +1,4 @@
+import { CountUp } from "@/components/bau/CountUp";
 import { Reveal } from "@/components/bau/Reveal";
 import type { BauTrustItem } from "@/content/bau/types";
 
@@ -5,15 +6,22 @@ type TrustBarProps = {
   items: BauTrustItem[];
 };
 
-function formatTrustValue(wert: string) {
-  if (wert === "4,9") {
-    return (
-      <>
-        4,9 <small>von 5</small>
-      </>
-    );
-  }
-  return wert;
+function TrustValue({ wert }: { wert: string }) {
+  const hasPlus = wert.endsWith("+");
+  const numeric = hasPlus ? wert.slice(0, -1) : wert;
+
+  return (
+    <>
+      <CountUp wert={numeric} />
+      {hasPlus ? "+" : null}
+      {numeric === "4,9" ? (
+        <>
+          {" "}
+          <small>von 5</small>
+        </>
+      ) : null}
+    </>
+  );
 }
 
 export function TrustBar({ items }: TrustBarProps) {
@@ -23,8 +31,8 @@ export function TrustBar({ items }: TrustBarProps) {
         <div className="b-trust__grid">
           {items.map((item, index) => (
             <Reveal key={item.text} className="b-trust__item" stagger={index}>
-              <span className="b-trust__value" data-bau-count={item.wert}>
-                {formatTrustValue(item.wert)}
+              <span className="b-trust__value">
+                <TrustValue wert={item.wert} />
               </span>
               <span className="b-trust__text">{item.text}</span>
             </Reveal>

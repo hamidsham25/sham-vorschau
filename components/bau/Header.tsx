@@ -15,6 +15,7 @@ type HeaderProps = {
 export function Header({ firma, nav }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [mobile, setMobile] = useState(false);
 
   useEffect(() => {
     function onScroll() {
@@ -27,11 +28,13 @@ export function Header({ firma, nav }: HeaderProps) {
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 760px)");
-    function onChange() {
+    function sync() {
+      setMobile(mq.matches);
       if (!mq.matches) setOpen(false);
     }
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
   function close() {
@@ -78,18 +81,20 @@ export function Header({ firma, nav }: HeaderProps) {
             </a>
           </div>
 
-          <div className="b-header__field b-header__field--burger">
-            <button
-              className="b-burger"
-              type="button"
-              aria-expanded={open}
-              aria-controls="bau-mobilenav"
-              aria-label={open ? "Menü schließen" : "Menü öffnen"}
-              onClick={() => setOpen((prev) => !prev)}
-            >
-              <IconMenu />
-            </button>
-          </div>
+          {mobile ? (
+            <div className="b-header__field b-header__field--burger">
+              <button
+                className="b-burger"
+                type="button"
+                aria-expanded={open}
+                aria-controls="bau-mobilenav"
+                aria-label={open ? "Menü schließen" : "Menü öffnen"}
+                onClick={() => setOpen((prev) => !prev)}
+              >
+                <IconMenu />
+              </button>
+            </div>
+          ) : null}
         </div>
 
         <nav

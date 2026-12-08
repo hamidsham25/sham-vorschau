@@ -1,15 +1,43 @@
+"use client";
+
 import Image from "next/image";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { IconArrow } from "@/components/bau/icons";
 import { MediaPlaceholder } from "@/components/bau/MediaPlaceholder";
 import type { BauLeistung } from "@/content/bau/types";
 
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
 type ServiceCardProps = {
   leistung: BauLeistung;
+  /** Index for stagger delay. */
+  stagger?: number;
 };
 
-export function ServiceCard({ leistung }: ServiceCardProps) {
+/**
+ * Motion direkt auf .b-service, damit das Raster (nth-child-Borders) intakt bleibt.
+ */
+export function ServiceCard({ leistung, stagger = 0 }: ServiceCardProps) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-8% 0px" });
+  const prefersReducedMotion = useReducedMotion();
+  const reduce = Boolean(prefersReducedMotion);
+  const visible = reduce || isInView;
+
   return (
-    <a className="b-service" href="#kontakt">
+    <motion.a
+      ref={ref}
+      className="b-service"
+      href="#kontakt"
+      initial={reduce ? false : { opacity: 0, y: 16 }}
+      animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+      transition={{
+        duration: reduce ? 0 : 0.5,
+        delay: reduce ? 0 : stagger * 0.06,
+        ease: EASE_OUT,
+      }}
+    >
       <div className="b-service__media">
         {leistung.bild ? (
           <Image
@@ -31,6 +59,6 @@ export function ServiceCard({ leistung }: ServiceCardProps) {
           Anfragen <IconArrow />
         </span>
       </div>
-    </a>
+    </motion.a>
   );
 }

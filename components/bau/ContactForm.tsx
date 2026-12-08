@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { IconArrow, IconUpload } from "@/components/bau/icons";
+import { Reveal } from "@/components/bau/Reveal";
 import { telLink, whatsappLink } from "@/lib/kontakt";
 import type { BauFirma, BauKontakt } from "@/content/bau/types";
 
@@ -31,7 +32,7 @@ export function ContactForm({ firma, kontakt }: ContactFormProps) {
       aria-labelledby="kontakt-title"
     >
       <div className="b-container">
-        <div className="b-head">
+        <Reveal className="b-head">
           <div>
             <p className="b-label b-label--accent">{kontakt.label}</p>
             <h2 className="b-h2" id="kontakt-title">
@@ -41,9 +42,9 @@ export function ContactForm({ firma, kontakt }: ContactFormProps) {
           <div className="b-head__aside">
             <p className="b-small">{kontakt.aside}</p>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="b-contact">
+        <Reveal className="b-contact" stagger={1}>
           {gesendet ? (
             <div
               className="b-form"
@@ -179,7 +180,7 @@ export function ContactForm({ firma, kontakt }: ContactFormProps) {
               {kontakt.antwortversprechenDetail}
             </div>
           </aside>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

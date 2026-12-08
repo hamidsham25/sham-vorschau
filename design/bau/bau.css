@@ -130,11 +130,13 @@
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
   white-space: nowrap;
 }
-.b-btn svg { width: 18px; height: 18px; flex: none; transition: transform 200ms ease; }
-.b-btn:hover svg { transform: translateX(3px); }
+.b-btn svg { width: 18px; height: 18px; flex: none; transition: transform 200ms var(--ease-out); }
 
 .b-btn--primary,
 a.b-btn--primary { background: var(--accent-600); color: var(--on-accent); }
@@ -162,11 +164,10 @@ a.b-btn--outline-light { background: transparent; color: var(--on-dark); border-
   text-decoration: none;
   border-bottom: 1px solid var(--line-300);
   padding-bottom: 2px;
-  transition: border-color 160ms ease;
+  transition: border-color 160ms var(--ease-out);
 }
-.b-link svg { width: 16px; height: 16px; transition: transform 200ms ease; }
+.b-link svg { width: 16px; height: 16px; transition: transform 200ms var(--ease-out); }
 .b-link:hover { border-color: var(--accent-600); }
-.b-link:hover svg { transform: translateX(3px); }
 
 /* ---------- Notdienst-Leiste (optionales Modul, z. B. Dachdecker) ---------- */
 
@@ -431,8 +432,7 @@ a.b-btn--outline-light { background: transparent; color: var(--on-dark); border-
 }
 .b-service:nth-child(3n) { border-right: 1px solid var(--line-200); }
 .b-service__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-100); }
-.b-service__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
-.b-service:hover .b-service__media img { transform: scale(1.03); }
+.b-service__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); }
 .b-service__body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); flex: 1; }
 .b-service__body p { margin: 0; font-size: 16px; }
 .b-service__more {
@@ -445,10 +445,8 @@ a.b-btn--outline-light { background: transparent; color: var(--on-dark); border-
   font-weight: 600;
   color: var(--ink-900);
 }
-.b-service__more svg { width: 16px; height: 16px; transition: transform 200ms ease; }
-.b-service:hover .b-service__more svg { transform: translateX(3px); }
-.b-service { box-shadow: inset 0 0 0 0 var(--accent-600); transition: box-shadow 200ms ease; }
-.b-service:hover { box-shadow: inset 0 -3px 0 0 var(--accent-600); }
+.b-service__more svg { width: 16px; height: 16px; transition: transform 200ms var(--ease-out); }
+.b-service { box-shadow: inset 0 0 0 0 var(--accent-600); transition: box-shadow 200ms var(--ease-out); }
 
 /* ---------- Referenzen ---------- */
 
@@ -457,8 +455,7 @@ a.b-btn--outline-light { background: transparent; color: var(--on-dark); border-
 .b-ref--wide { grid-column: span 2; }
 .b-ref__media { overflow: hidden; background: var(--surface-100); aspect-ratio: 4 / 3; }
 .b-ref--wide .b-ref__media { aspect-ratio: auto; height: 100%; min-height: 100%; }
-.b-ref__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
-.b-ref:hover .b-ref__media img { transform: scale(1.03); }
+.b-ref__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); }
 .b-ref--wide { display: grid; grid-template-rows: 1fr auto; }
 .b-ref figcaption {
   display: flex;
@@ -583,7 +580,7 @@ a.b-btn--outline-light { background: transparent; color: var(--on-dark); border-
 .b-map__ring { fill: none; stroke: var(--line-300); stroke-width: 0.12; stroke-dasharray: 0.5 0.5; }
 .b-map__axis { stroke: var(--line-200); stroke-width: 0.1; }
 .b-map__ringlabel { font-size: 1.5px; fill: var(--ink-500); font-weight: 600; letter-spacing: 0.1px; }
-.b-map__dot { fill: var(--ink-900); transition: r 160ms ease, fill 160ms ease; cursor: pointer; }
+.b-map__dot { fill: var(--ink-900); transition: r 160ms var(--ease-out), fill 160ms ease; cursor: pointer; }
 .b-map__dot.is-active { fill: var(--accent-600); stroke: var(--ink-900); stroke-width: 0.25; }
 .b-map__place { font-size: 1.7px; fill: var(--ink-900); font-weight: 600; pointer-events: none; }
 .b-map__place--muted { fill: var(--ink-500); font-weight: 500; }
@@ -636,8 +633,7 @@ a.b-btn--outline-light { background: transparent; color: var(--on-dark); border-
 }
 .b-job strong { display: block; font-size: 20px; font-weight: 650; }
 .b-job span { font-size: 14px; color: var(--night-300); }
-.b-job svg { width: 22px; height: 22px; transition: transform 200ms ease; }
-.b-job:hover svg { transform: translateX(4px); }
+.b-job svg { width: 22px; height: 22px; transition: transform 200ms var(--ease-out); }
 .b-job:hover strong { color: var(--accent-on-dark); }
 .b-career__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
 
@@ -697,7 +693,10 @@ a.b-btn--outline-light { background: transparent; color: var(--on-dark); border-
   border: 1px solid var(--line-300);
   font-size: 15px;
   color: var(--ink-900);
-  transition: all 160ms ease;
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
 }
 .b-chip input:checked + span { background: var(--ink-900); border-color: var(--ink-900); color: var(--surface-0); }
 .b-chip input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -839,6 +838,17 @@ a.b-btn--outline-light { background: transparent; color: var(--on-dark); border-
   .b-mobilebar a:last-child { background: var(--accent-600); color: var(--on-accent); border-left: 0; }
   .b-mobilebar svg { width: 18px; height: 18px; }
   .bau { padding-bottom: 56px; }
+}
+
+/* Hover-Bewegung nur bei echter Maus, nicht bei Touch-Tap */
+@media (hover: hover) and (pointer: fine) {
+  .b-btn:hover svg { transform: translateX(3px); }
+  .b-link:hover svg { transform: translateX(3px); }
+  .b-service:hover .b-service__media img { transform: scale(1.03); }
+  .b-service:hover .b-service__more svg { transform: translateX(3px); }
+  .b-service:hover { box-shadow: inset 0 -3px 0 0 var(--accent-600); }
+  .b-ref:hover .b-ref__media img { transform: scale(1.03); }
+  .b-job:hover svg { transform: translateX(4px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

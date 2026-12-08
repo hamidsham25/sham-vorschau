@@ -1,4 +1,10 @@
+"use client";
+
+import { useMemo, useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import type { MapGeometry } from "@/components/bau/mapGeometry";
+
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 type ServiceAreaMapSvgProps = {
   geometry: MapGeometry;
@@ -8,8 +14,8 @@ type ServiceAreaMapSvgProps = {
 };
 
 /**
- * SVG aus vorberechneter Geometrie (Server-Daten).
- * Wird vom Client für die Auswahl gerendert.
+ * SVG aus vorberechneter Geometrie.
+ * Punkte erscheinen gestaffelt von innen nach außen (einmal, beim Sichtbarwerden).
  */
 export function ServiceAreaMapSvg({
   geometry,
@@ -18,13 +24,33 @@ export function ServiceAreaMapSvg({
   onSelect,
 }: ServiceAreaMapSvgProps) {
   const { viewBox, R, ringeKm, points } = geometry;
+  const svgRef = useRef<SVGSVGElement>(null);
+  const isInView = useInView(svgRef, { once: true, margin: "-8% 0px" });
+  const prefersReducedMotion = useReducedMotion();
+  const reduce = Boolean(prefersReducedMotion);
+  const visible = reduce || isInView;
+
+  const delayByIndex = useMemo(() => {
+    const ranked = points
+      .map((point, index) => ({
+        index,
+        distance: Math.hypot(point.x, point.y),
+      }))
+      .sort((a, b) => a.distance - b.distance);
+
+    const map = new Map<number, number>();
+    ranked.forEach((item, order) => {
+      map.set(item.index, order * 0.05);
+    });
+    return map;
+  }, [points]);
 
   function isActive(index: number) {
     return activeIndex === index || hoverIndex === index;
   }
 
   return (
-    <svg viewBox={viewBox} role="img" aria-labelledby="mapSvgTitle">
+    <svg ref={svgRef} viewBox={viewBox} role="img" aria-labelledby="mapSvgTitle">
       <title id="mapSvgTitle">
         Schematische Karte des Einsatzgebiets mit Entfernungskreisen
       </title>
@@ -47,9 +73,25 @@ export function ServiceAreaMapSvg({
         );
       })}
       {points.map((point, index) => {
+        const delay = delayByIndex.get(index) ?? 0;
+        const enter = {
+          opacity: reduce ? 1 : 0,
+        };
+        const shown = { opacity: 1 };
+        const transition = {
+          duration: reduce ? 0 : 0.4,
+          delay: reduce ? 0 : delay,
+          ease: EASE_OUT,
+        };
+
         if (point.sitz) {
           return (
-            <g key={point.name}>
+            <motion.g
+              key={point.name}
+              initial={reduce ? false : enter}
+              animate={visible ? shown : enter}
+              transition={transition}
+            >
               <rect
                 x={point.x - 1.4}
                 y={point.y - 1.4}
@@ -64,11 +106,17 @@ export function ServiceAreaMapSvg({
               >
                 Betrieb
               </text>
-            </g>
+            </motion.g>
           );
         }
+
         return (
-          <g key={point.name}>
+          <motion.g
+            key={point.name}
+            initial={reduce ? false : enter}
+            animate={visible ? shown : enter}
+            transition={transition}
+          >
             <circle
               cx={point.x}
               cy={point.y}
@@ -83,7 +131,7 @@ export function ServiceAreaMapSvg({
             >
               {point.name}
             </text>
-          </g>
+          </motion.g>
         );
       })}
     </svg>

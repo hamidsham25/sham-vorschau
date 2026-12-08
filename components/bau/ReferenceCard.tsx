@@ -1,14 +1,44 @@
+"use client";
+
 import Image from "next/image";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { MediaPlaceholder } from "@/components/bau/MediaPlaceholder";
 import type { BauReferenz } from "@/content/bau/types";
 
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
 type ReferenceCardProps = {
   referenz: BauReferenz;
+  /** Index for stagger delay. */
+  stagger?: number;
 };
 
-export function ReferenceCard({ referenz }: ReferenceCardProps) {
+/**
+ * Motion direkt auf .b-ref, damit grid-column (wide) und Hover am Element bleiben.
+ */
+export function ReferenceCard({
+  referenz,
+  stagger = 0,
+}: ReferenceCardProps) {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-8% 0px" });
+  const prefersReducedMotion = useReducedMotion();
+  const reduce = Boolean(prefersReducedMotion);
+  const visible = reduce || isInView;
+
   return (
-    <figure className={`b-ref${referenz.wide ? " b-ref--wide" : ""}`}>
+    <motion.figure
+      ref={ref}
+      className={`b-ref${referenz.wide ? " b-ref--wide" : ""}`}
+      initial={reduce ? false : { opacity: 0, y: 16 }}
+      animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+      transition={{
+        duration: reduce ? 0 : 0.5,
+        delay: reduce ? 0 : stagger * 0.06,
+        ease: EASE_OUT,
+      }}
+    >
       <div className="b-ref__media">
         {referenz.bild ? (
           <Image
@@ -28,6 +58,6 @@ export function ReferenceCard({ referenz }: ReferenceCardProps) {
           {referenz.ort} · {referenz.jahr}
         </span>
       </figcaption>
-    </figure>
+    </motion.figure>
   );
 }

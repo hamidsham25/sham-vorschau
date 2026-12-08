@@ -29,9 +29,11 @@ export function References({ titel, aside, referenzen }: ReferencesProps) {
         </Reveal>
         <div className="b-refs">
           {referenzen.map((referenz, index) => (
-            <Reveal key={`${referenz.titel}-${referenz.ort}`} stagger={index}>
-              <ReferenceCard referenz={referenz} />
-            </Reveal>
+            <ReferenceCard
+              key={`${referenz.titel}-${referenz.ort}`}
+              referenz={referenz}
+              stagger={index}
+            />
           ))}
         </div>
       </div>
